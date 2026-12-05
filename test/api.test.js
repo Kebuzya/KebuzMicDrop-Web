@@ -17,6 +17,7 @@ test('empty, ambiguous or non-HTTP addresses are rejected before contacting the 
     '', 'ftp://example.com', 'https://user:pass@example.com', 'https://example.com/api',
     'https://example.com/?x=1', 'https://example.com/#fragment', '127.0.0.1:99999',
     'http://local host:3000', 'http://localhost\\queue', 'javascript:alert(1)',
+    'https://example.com/.', 'https:///example.com', '//example.com', 'https://@example.com',
   ]) {
     assert.throws(() => normalizeServer(address), /адрес/iu);
   }
@@ -54,6 +55,7 @@ test('a registration POST sends JSON and returns the queue from the server', asy
     fetcher: async (url, options) => {
       assert.equal(url, `${origin}/api/queue`);
       assert.equal(options.method, 'POST');
+      assert.equal(options.targetAddressSpace, 'loopback');
       assert.equal(options.headers['Content-Type'], 'application/json');
       assert.deepEqual(JSON.parse(options.body), { name: 'Маша' });
       return Response.json(response, { status: 201 });
