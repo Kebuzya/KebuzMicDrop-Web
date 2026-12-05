@@ -18,6 +18,10 @@ export function normalizeServer(value) {
   if (!raw || /[\s\\?#]/u.test(raw)) throw new Error(message);
 
   const explicitProtocol = /^[a-z][a-z\d+.-]*:\/\//i.test(raw);
+  const authority = explicitProtocol ? raw.slice(raw.indexOf('://') + 3) : raw;
+  const originOnlyMessage = 'Укажите адрес HTTP или HTTPS без пути и учётных данных.';
+  if (!/^[^/@]+\/?$/.test(authority)) throw new Error(originOnlyMessage);
+
   let url;
   try {
     url = new URL(explicitProtocol ? raw : `http://${raw}`);
@@ -25,9 +29,7 @@ export function normalizeServer(value) {
     throw new Error(message);
   }
 
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.pathname !== '/') {
-    throw new Error('Укажите адрес HTTP или HTTPS без пути и учётных данных.');
-  }
+  if (!['http:', 'https:'].includes(url.protocol)) throw new Error(originOnlyMessage);
 
   return url.origin;
 }

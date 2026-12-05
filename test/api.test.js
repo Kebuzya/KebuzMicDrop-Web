@@ -17,6 +17,7 @@ test('empty, ambiguous or non-HTTP addresses are rejected before contacting the 
     '', 'ftp://example.com', 'https://user:pass@example.com', 'https://example.com/api',
     'https://example.com/?x=1', 'https://example.com/#fragment', '127.0.0.1:99999',
     'http://local host:3000', 'http://localhost\\queue', 'javascript:alert(1)',
+    'https://example.com/.', 'https:///example.com', '//example.com', 'https://@example.com',
   ]) {
     assert.throws(() => normalizeServer(address), /адрес/iu);
   }
