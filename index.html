@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151518">
+    <meta name="description" content="Панель ведущего открытого микрофона">
+    <title>KebuzMicDrop — очередь на открытый микрофон</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="wordmark">Kebuz<span>MicDrop</span></div>
+        <div class="connection-controls">
+          <span id="connection-status" class="connection-status" data-status="idle" role="status">Нет подключения</span>
+          <button type="button" class="button button-outline" id="toggle-connection" aria-controls="connection-panel" aria-expanded="true" hidden>Адрес сервера</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <h1>Очередь на открытый микрофон</h1>
+
+      <section id="connection-panel" class="connection-panel panel" aria-labelledby="connection-title">
+        <h2 id="connection-title">Подключение к серверу</h2>
+        <form id="connection-form" novalidate>
+          <label for="server-address">Адрес сервера</label>
+          <div class="form-row">
+            <input id="server-address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например, localhost:3000" aria-describedby="connection-message" required>
+            <button type="submit" class="button button-primary" id="connect">Подключить</button>
+          </div>
+          <p id="connection-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <div class="dashboard" id="dashboard">
+        <section class="stage panel" aria-labelledby="stage-title">
+          <h2 id="stage-title"><span class="stage-light" aria-hidden="true"></span> На сцене</h2>
+          <div class="stage-body" aria-live="polite">
+            <p class="stage-name" id="performer">Сцена свободна</p>
+            <p class="stage-next" id="up-next" hidden></p>
+          </div>
+          <div class="stage-actions">
+            <button type="button" id="advance" class="button button-primary" disabled>Начать выступление</button>
+          </div>
+        </section>
+
+        <section class="queue panel" aria-labelledby="queue-title">
+          <div class="section-heading">
+            <div class="queue-heading">
+              <h2 id="queue-title" tabindex="-1">В очереди</h2>
+              <span class="queue-count" id="queue-count" aria-label="Ожидают: 0" hidden>0</span>
+            </div>
+            <button type="button" id="reload-queue" class="button button-outline button-compact" disabled>Обновить</button>
+          </div>
+
+          <form id="participant-form" novalidate>
+            <label for="participant-name">Имя участника</label>
+            <div class="form-row">
+              <input id="participant-name" autocomplete="off" placeholder="Введите имя" aria-describedby="name-message" disabled required>
+              <button type="submit" id="add-participant" class="button button-secondary" disabled>Записать</button>
+            </div>
+            <p id="name-message" class="form-message" role="status"></p>
+          </form>
+
+          <p class="empty-queue" id="empty-queue">Подключитесь к серверу, чтобы увидеть очередь.</p>
+          <ol id="waiting-list" class="waiting-list" hidden></ol>
+        </section>
+      </div>
+
+      <p class="notice" id="notice" role="status" hidden></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
