@@ -74,10 +74,13 @@ export async function requestQueue(origin, {
 } = {}) {
   let response;
   try {
+    const target = new URL(origin);
+    const isLoopbackHttp = target.protocol === 'http:' && LOOPBACK.has(target.hostname);
     response = await fetcher(`${origin}${path}`, {
       method,
       redirect: 'error',
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(15000),
+      ...(isLoopbackHttp && { targetAddressSpace: 'loopback' }),
       ...(body !== undefined && {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

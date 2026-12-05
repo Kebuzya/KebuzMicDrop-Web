@@ -55,6 +55,7 @@ test('a registration POST sends JSON and returns the queue from the server', asy
     fetcher: async (url, options) => {
       assert.equal(url, `${origin}/api/queue`);
       assert.equal(options.method, 'POST');
+      assert.equal(options.targetAddressSpace, 'loopback');
       assert.equal(options.headers['Content-Type'], 'application/json');
       assert.deepEqual(JSON.parse(options.body), { name: 'Маша' });
       return Response.json(response, { status: 201 });
